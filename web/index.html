@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HbbTV WebCodecs Live PiP A/V</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <object id="applicationManager" type="application/oipfApplicationManager"></object>
+  <object id="broadcastVideo" type="video/broadcast"></object>
+
+  <main id="app">
+    <section id="pipPanel" aria-label="Streaming live WebCodecs">
+      <canvas id="videoCanvas" width="960" height="540"></canvas>
+      <div id="canvasMessage">Avvio WebCodecs…</div>
+      <div id="liveBadge">LIVE</div>
+    </section>
+
+    <section id="statusPanel">
+      <div><span>Stato</span><strong id="statusText">inizializzazione</strong></div>
+      <div><span>Video codec</span><strong id="codecText">—</strong></div>
+      <div><span>Video</span><strong id="videoInfo">—</strong></div>
+      <div><span>Audio codec</span><strong id="audioCodecText">—</strong></div>
+      <div><span>Audio</span><strong id="audioStateText">inizializzazione</strong></div>
+      <div><span>Buffer audio</span><strong id="audioBufferText">0 ms</strong></div>
+      <div><span>Segmenti</span><strong id="segmentCount">0</strong></div>
+      <div><span>Frame</span><strong id="frameCount">0</strong></div>
+      <div><span>FPS</span><strong id="fpsText">0</strong></div>
+      <div><span>Buffer video</span><strong id="bufferText">0 ms</strong></div>
+      <div><span>Scartati video</span><strong id="droppedText">0</strong></div>
+    </section>
+
+    <section id="controls" aria-label="Controlli">
+      <button id="startButton" type="button">Avvia</button>
+      <button id="audioButton" type="button">Attiva audio</button>
+      <button id="restartButton" type="button">Riavvia</button>
+      <button id="stopButton" type="button">Ferma</button>
+    </section>
+
+    <p id="helpText">ROSSO: avvia/ferma · VERDE: riavvia · GIALLO/OK: audio · FRECCE: sposta il riquadro</p>
+    <pre id="log" aria-live="polite"></pre>
+  </main>
+
+  <script src="ts-demuxer.js"></script>
+  <script src="hls-webcodecs-player.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

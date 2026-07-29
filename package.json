@@ -1,0 +1,14 @@
+{
+  "name": "webcodecs-hls-tv",
+  "version": "1.3.0",
+  "private": true,
+  "type": "module",
+  "description": "HLS live A/V player for HbbTV/TV browsers using WebCodecs, without WASM or FFmpeg.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/test-demuxer.mjs && node tests/test-audio.mjs && node tests/test-playlist.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

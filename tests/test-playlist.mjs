@@ -1,0 +1,22 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const code = fs.readFileSync(path.join(root, 'web', 'hls-webcodecs-player.js'), 'utf8');
+const window = { URL, Promise, Map, Uint8Array, setTimeout, clearTimeout, performance: { now: () => 0 } };
+vm.runInNewContext(code, { window, URL, Promise, Map, Uint8Array, setTimeout, clearTimeout, performance: window.performance, console });
+const parse = window.HlsPlaylistParser.parse;
+const media = parse(`#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXT-X-MEDIA-SEQUENCE:100\n#EXT-X-KEY:METHOD=AES-128,URI="key.bin",IV=0x00000000000000000000000000000064\n#EXTINF:4.0,\nseg100.ts\n#EXT-X-DISCONTINUITY\n#EXTINF:4.0,\nseg101.ts\n`, 'https://example.test/live/list.m3u8?token=x');
+assert.equal(media.targetDuration, 4);
+assert.equal(media.segments.length, 2);
+assert.equal(media.segments[0].sequence, 100);
+assert.equal(media.segments[0].url, 'https://example.test/live/seg100.ts');
+assert.equal(media.segments[0].key.uri, 'https://example.test/live/key.bin');
+assert.equal(media.segments[1].discontinuity, true);
+const master = parse(`#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1200000,CODECS="avc1.4d401f"\nmid/list.m3u8\n`, 'https://example.test/master.m3u8');
+assert.equal(master.variants[0].bandwidth, 1200000);
+assert.equal(master.variants[0].url, 'https://example.test/mid/list.m3u8');
+console.log('Test parser HLS superati');
